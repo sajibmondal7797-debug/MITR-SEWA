@@ -105,15 +105,6 @@
 
             <!-- Right Header Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <a id="btnDownloadApkApp" href="https://median.co/share/qdkdmol#apk" target="_blank" rel="noopener noreferrer"
-                    onclick="handleApkDownloadClick()"
-                    class="px-2.5 h-9 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-400/60 flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 text-xs font-bold" 
-                    title="Download Mitr Sewa Android APK App">
-                    <i class="fa-brands fa-android text-sm text-emerald-200"></i>
-                    <span class="hidden sm:inline">Download App</span>
-                    <i class="fa-solid fa-download text-[10px]"></i>
-                </a>
-
                 <button id="btnAgentLogout" onclick="logoutAgent()" class="hidden px-2.5 h-9 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-semibold border border-rose-500/30 transition-all flex items-center gap-1.5">
                     <i class="fa-solid fa-right-from-bracket text-xs"></i>
                     <span class="hidden sm:inline">Logout</span>
@@ -702,7 +693,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 relative z-10">
-                    <button onclick="switchAdminTab('tabStateSupervisorNotice')" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-extrabold shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                    <button onclick="goToStateSupervisorNoticeSection()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-extrabold shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95">
                         <i class="fa-solid fa-bullhorn"></i>
                         <span>Supervisor Notice</span>
                     </button>
@@ -852,10 +843,6 @@
                     <button onclick="exportToCsv()" class="flex-1 sm:flex-none px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-file-excel"></i>
                         <span>Export Master MIS (CSV)</span>
-                    </button>
-                    <button id="btnShareDailyMisWhatsapp" onclick="shareDailyMisSummaryWhatsapp()" class="hidden flex-1 sm:flex-none px-4 py-2.5 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-95">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Share Daily MIS on WhatsApp</span>
                     </button>
                 </div>
                 <button onclick="switchToAgentPortal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-1.5">
@@ -3248,7 +3235,6 @@
             const navStateSupNoticeTab = document.getElementById('navTabStateSupNotice');
             const navNoticeLabel = document.getElementById('navNoticeLabel');
             const navTargetTab = document.getElementById('navTabSetTarget');
-            const btnShareDailyWa = document.getElementById('btnShareDailyMisWhatsapp');
 
             const adminAttZoneBar = document.getElementById('adminAttendanceZoneSelectorBar');
             const adminCommZoneBar = document.getElementById('adminCommitmentZoneSelectorBar');
@@ -3305,7 +3291,6 @@
                 if (navStateSupNoticeTab) navStateSupNoticeTab.classList.add('hidden');
                 if (navNoticeLabel) navNoticeLabel.innerText = "Send Notice (BCs)";
                 navTargetTab.classList.remove('hidden');
-                if (btnShareDailyWa) btnShareDailyWa.classList.remove('hidden');
 
                 masterDualNoticeBox.classList.add('hidden');
                 zoneBcNoticeBox.classList.remove('hidden');
@@ -3375,7 +3360,6 @@
                 navNoticeTab.classList.add('hidden');
                 if (navStateSupNoticeTab) navStateSupNoticeTab.classList.remove('hidden');
                 navTargetTab.classList.remove('hidden');
-                if (btnShareDailyWa) btnShareDailyWa.classList.remove('hidden');
 
                 // Lock State input on Zone Supervisor Creator to State Head's State
                 const supStateInput = document.getElementById('addSupStateName');
@@ -3437,7 +3421,6 @@
                 if (navStateSupNoticeTab) navStateSupNoticeTab.classList.add('hidden');
                 if (navNoticeLabel) navNoticeLabel.innerText = "Send Notice";
                 navTargetTab.classList.remove('hidden');
-                if (btnShareDailyWa) btnShareDailyWa.classList.add('hidden');
 
                 masterDualNoticeBox.classList.remove('hidden');
                 zoneBcNoticeBox.classList.add('hidden');
@@ -4146,6 +4129,17 @@
         // ==========================================================
         // MANAGEMENT CONSOLE (MASTER ADMIN, STATE HEAD & ZONE SUP)
         // ==========================================================
+        window.goToStateSupervisorNoticeSection = () => {
+            switchAdminTab('tabStateSupervisorNotice');
+            const sectionEl = document.getElementById('tabStateSupervisorNotice');
+            if (sectionEl) {
+                sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => {
+                    document.getElementById('inputStateToSupervisorNotice')?.focus({ preventScroll: true });
+                }, 350);
+            }
+        };
+
         window.switchAdminTab = (tabId) => {
             ['tabRequests', 'tabBcCommitments', 'tabWhatsappAlerts', 'tabAddMember', 'tabStateHeads', 'tabZoneSupervisors', 'tabNoticeBoard', 'tabStateSupervisorNotice', 'tabSetTarget', 'tabAttendanceTable', 'tabDirectory'].forEach(id => {
                 document.getElementById(id)?.classList.add('hidden');
@@ -4188,75 +4182,796 @@
                 'tabSetTarget': 'navTabSetTarget'
             };
             Object.values(map).forEach(btnId => {
-// ... existing code ... -->
+                const el = document.getElementById(btnId);
+                if (el) {
+                    el.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-sm');
+                    el.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+            const activeBtn = document.getElementById(map[tabId]);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-sm');
+            }
+        };
+
+        // ==========================================================
+        // MASTER ADMIN: STATE HEAD MANAGEMENT
+        // ==========================================================
+        window.handleAddStateHead = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const stateName = document.getElementById('addShStateName').value.trim() || DEFAULT_STATE_NAME;
+            const headName = document.getElementById('addShFullName').value.trim();
+            const empId = document.getElementById('addShEmpId').value.trim().toUpperCase();
+            const mobile = document.getElementById('addShMobile').value.replace(/\D/g, '');
+            const loginId = document.getElementById('addShLoginId').value.trim().toUpperCase();
+            const password = document.getElementById('addShPassword').value.trim();
+
+            if (mobile.length < 10) return showToast("Enter a valid 10-digit WhatsApp Mobile Number!", "error");
+            if (cloudStateHeads.some(s => String(s.id || s.loginId).toUpperCase() === loginId)) {
+                return showToast(`State Login ID ${loginId} already exists!`, "error");
+            }
+            if (cloudStateHeads.some(s => String(s.empId || '').toUpperCase() === empId)) {
+                return showToast(`Employee ID ${empId} already assigned to another State Head!`, "error");
+            }
+
+            try {
+                await setDoc(doc(db, "state_heads", loginId), {
+                    loginId,
+                    empId,
+                    stateName,
+                    headName,
+                    mobile,
+                    password,
+                    createdAt: new Date().toLocaleDateString('en-GB')
+                });
+                e.target.reset();
+                document.getElementById('addShStateName').value = stateName;
+                showToast(`State Head ID (${stateName} • ${empId}) created!`, "success");
+            } catch (err) {
+                showToast("Failed to create State Head ID: " + err.message, "error");
+            }
+        };
+
+        window.openEditStateHeadModal = (shId) => {
+            const sh = cloudStateHeads.find(s => String(s.id || s.loginId) === String(shId));
+            if (!sh) return;
+            document.getElementById('editShOriginalDocId').value = sh.id || sh.loginId;
+            document.getElementById('editShStateName').value = sh.stateName || DEFAULT_STATE_NAME;
+            document.getElementById('editShEmpId').value = sh.empId || '';
+            document.getElementById('editShLoginId').value = sh.loginId || sh.id;
+            document.getElementById('editShFullName').value = sh.headName || '';
+            document.getElementById('editShMobile').value = sh.mobile || '';
+            document.getElementById('editShPassword').value = sh.password || '';
+            document.getElementById('modalEditStateHead').classList.remove('hidden');
+        };
+
+        window.closeEditStateHeadModal = () => {
+            document.getElementById('modalEditStateHead').classList.add('hidden');
+        };
+
+        window.handleSaveEditedStateHead = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const origDocId = document.getElementById('editShOriginalDocId').value;
+            const stateName = document.getElementById('editShStateName').value.trim() || DEFAULT_STATE_NAME;
+            const empId = document.getElementById('editShEmpId').value.trim().toUpperCase();
+            const newLoginId = document.getElementById('editShLoginId').value.trim().toUpperCase();
+            const headName = document.getElementById('editShFullName').value.trim();
+            const mobile = document.getElementById('editShMobile').value.replace(/\D/g, '');
+            const password = document.getElementById('editShPassword').value.trim();
+
+            if (mobile.length < 10) return showToast("Enter a valid 10-digit WhatsApp Mobile Number!", "error");
+            if (newLoginId !== origDocId && cloudStateHeads.some(s => String(s.id || s.loginId).toUpperCase() === newLoginId)) {
+                return showToast(`State Login ID ${newLoginId} already exists!`, "error");
+            }
+
+            try {
+                if (newLoginId !== origDocId) {
+                    await setDoc(doc(db, "state_heads", newLoginId), {
+                        loginId: newLoginId,
+                        empId,
+                        stateName,
+                        headName,
+                        mobile,
+                        password,
+                        updatedAt: new Date().toLocaleDateString('en-GB')
+                    });
+                    await deleteDoc(doc(db, "state_heads", origDocId));
+                } else {
+                    await updateDoc(doc(db, "state_heads", origDocId), {
+                        loginId: newLoginId,
+                        empId,
+                        stateName,
+                        headName,
+                        mobile,
+                        password,
+                        updatedAt: new Date().toLocaleDateString('en-GB')
+                    });
+                }
+                closeEditStateHeadModal();
+                showToast(`State Head (${stateName}) updated!`, "success");
+            } catch (err) {
+                showToast("Failed to update State Head: " + err.message, "error");
+            }
+        };
+
+        window.deleteStateHead = (shId) => {
+            openConfirmModal("Delete State Head ID", `Remove State Head Login ID ${shId}?`, async () => {
+                await deleteDoc(doc(db, "state_heads", shId));
+                showToast(`State Head ${shId} deleted`, "info");
+            });
+        };
+
+        function renderStateHeadsTable() {
+            const tbody = document.getElementById('stateHeadsTableBody');
+            if (!tbody) return;
+            if (cloudStateHeads.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">No State Head IDs created yet.</td></tr>`;
+                return;
+            }
+            const sorted = [...cloudStateHeads].sort((a, b) => String(a.stateName || '').localeCompare(String(b.stateName || '')));
+            tbody.innerHTML = sorted.map(s => {
+                const sid = s.id || s.loginId;
+                const stLower = String(s.stateName || '').trim().toLowerCase();
+                const stZonesCount = cloudZoneSupervisors.filter(z => resolveStateName(z.stateName, z.zoneName).toLowerCase() === stLower).length;
+                const stBcsCount = cloudMembers.filter(m => resolveStateName(m.state, m.zone).toLowerCase() === stLower).length;
+                const waPhone = formatWhatsappPhone(s.mobile);
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-[10px]"><i class="fa-solid fa-flag mr-1"></i>${s.stateName}</span></td>
+                    <td class="p-2.5 font-semibold text-slate-800">${s.headName}</td>
+                    <td class="p-2.5 font-mono font-bold text-amber-800">${s.empId || '-'}</td>
+                    <td class="p-2.5 font-mono font-bold text-emerald-800">
+                        ${s.mobile ? `<a href="https://wa.me/${waPhone}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100"><i class="fa-brands fa-whatsapp text-emerald-600"></i>${s.mobile}</a>` : '-'}
+                    </td>
+                    <td class="p-2.5 font-mono font-bold text-slate-900">${sid}</td>
+                    <td class="p-2.5 font-mono bg-amber-50/60 font-semibold">${s.password}</td>
+                    <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-mono font-bold text-[10px]">${stZonesCount}Z &bull; ${stBcsCount}BC</span></td>
+                    <td class="p-2.5 text-center whitespace-nowrap">
+                        <button onclick="openEditStateHeadModal('${sid}')" class="text-blue-700 bg-blue-100 hover:bg-blue-200 px-2.5 py-1 rounded-lg text-[11px] font-bold mr-1">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                        </button>
+                        <button onclick="deleteStateHead('${sid}')" class="text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
             }).join('');
         }
 
         // ==========================================================
-        // SHARE DAILY MIS SUMMARY ON WHATSAPP (ONE-CLICK)
+        // STATE HEAD & MASTER ADMIN: ZONE SUPERVISOR MANAGEMENT
         // ==========================================================
-        window.shareDailyMisSummaryWhatsapp = () => {
-            const today = getTodayDateString();
-            const displayDate = formatDisplayDateDDMMYYYY(today);
-            const scopedMembers = getScopedMembers();
-            const todayRecords = getScopedAttendance().filter(r => r.date === today);
-            const scopedRequests = getScopedRequests();
+        window.handleAddZoneSupervisor = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn && !isStateHeadMode()) return;
+            const stateName = isStateHeadMode()
+                ? currentStateHead.stateName
+                : (document.getElementById('addSupStateName').value.trim() || DEFAULT_STATE_NAME);
+            const zoneName = document.getElementById('addSupZoneName').value.trim();
+            const supervisorName = document.getElementById('addSupFullName').value.trim();
+            const empId = document.getElementById('addSupEmpId').value.trim().toUpperCase();
+            const supervisorMobile = document.getElementById('addSupMobile').value.replace(/\D/g, '');
+            const loginId = document.getElementById('addSupLoginId').value.trim().toUpperCase();
+            const password = document.getElementById('addSupPassword').value.trim();
 
-            const totalBcs = scopedMembers.length;
-            const presentBcs = todayRecords.length;
-            const completedBcs = todayRecords.filter(r => r.status === 'Completed' || Boolean(r.checkOutTime)).length;
-            const pendingOutBcs = Math.max(0, presentBcs - completedBcs);
+            if (supervisorMobile.length < 10) return showToast("Enter a valid 10-digit Supervisor WhatsApp Mobile Number!", "error");
+            if (cloudZoneSupervisors.some(s => String(s.id || s.loginId).toUpperCase() === loginId)) {
+                return showToast(`Zone Login ID ${loginId} already exists!`, "error");
+            }
+            if (cloudZoneSupervisors.some(s => String(s.empId || '').toUpperCase() === empId)) {
+                return showToast(`Employee ID ${empId} already assigned to another Supervisor!`, "error");
+            }
 
-            const scopedCodes = new Set(scopedMembers.map(m => m.code));
-            const leaveSet = new Set();
-            scopedRequests.forEach(r => {
-                if (r.type === 'LEAVE' && r.status !== 'Rejected' && r.fromDate && r.toDate && today >= r.fromDate && today <= r.toDate && scopedCodes.has(r.bcCode)) {
-                    leaveSet.add(r.bcCode);
-                }
-            });
-            const leaveCount = leaveSet.size;
-            const absentCount = Math.max(0, totalBcs - presentBcs - leaveCount);
-            const attPct = totalBcs > 0 ? Math.round((presentBcs / totalBcs) * 100) : 0;
-
-            let cJdy = 0, cJjby = 0, cSby = 0, cApy = 0;
-            let eJdy = 0, eJjby = 0, eSby = 0, eApy = 0;
-            let aJdy = 0, aJjby = 0, aSby = 0, aApy = 0;
-
-            todayRecords.forEach(r => {
-                cJdy += Number(r.commitPmjdy) || 0; cJjby += Number(r.commitPmjjby) || 0; cSby += Number(r.commitPmsby) || 0; cApy += Number(r.commitApy) || 0;
-                eJdy += Number(r.pmjdyEnroll) || 0; eJjby += Number(r.pmjjbyEnroll) || 0; eSby += Number(r.pmsbyEnroll) || 0; eApy += Number(r.apyEnroll) || 0;
-                aJdy += Number(r.pmjdyAuth) || 0; aJjby += Number(r.pmjjbyAuth) || 0; aSby += Number(r.pmsbyAuth) || 0; aApy += Number(r.apyAuth) || 0;
-            });
-
-            const scopeTitle = isSupervisorMode()
-                ? `${currentZoneSupervisor.stateName} - ${currentZoneSupervisor.zoneName} Zone`
-                : (isStateHeadMode() ? `${currentStateHead.stateName} State` : 'Territory');
-
-            const senderSign = isSupervisorMode()
-                ? `${currentZoneSupervisor.supervisorName} (Zone Supervisor)`
-                : (isStateHeadMode() ? `${currentStateHead.headName} (State Head)` : 'Mitr Sewa Admin');
-
-            const reportText = `📊 *MITR SEWA - DAILY MIS SUMMARY REPORT* 📊\n` +
-                `📅 *Date:* ${displayDate}\n` +
-                `🗺️ *Scope:* ${scopeTitle}\n\n` +
-                `👥 *ATTENDANCE SUMMARY (${attPct}% Present):*\n` +
-                `• Total BCs: *${totalBcs}*\n` +
-                `• Present (Checked-In): *${presentBcs}* (Done: ${completedBcs} | Pending Out: ${pendingOutBcs})\n` +
-                `• On Leave Today: *${leaveCount}*\n` +
-                `• Absent / Not Checked-In: *${absentCount}*\n\n` +
-                `🎯 *SCHEME PERFORMANCE (Commitment | EOD Enr / Auth):*\n` +
-                `• *PMJDY:* Commit ${cJdy} | Enr *${eJdy}* / Auth *${aJdy}*\n` +
-                `• *PMJJBY:* Commit ${cJjby} | Enr *${eJjby}* / Auth *${aJjby}*\n` +
-                `• *PMSBY:* Commit ${cSby} | Enr *${eSby}* / Auth *${aSby}*\n` +
-                `• *APY:* Commit ${cApy} | Enr *${eApy}* / Auth *${aApy}*\n` +
-                `━━━━━━━━━━━━━━━\n` +
-                `🏆 *GRAND TOTAL:* Commit *${cJdy+cJjby+cSby+cApy}* | Enr *${eJdy+eJjby+eSby+eApy}* / Auth *${aJdy+aJjby+aSby+aApy}*\n\n` +
-                `— *${senderSign}*`;
-
-            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(reportText)}`, '_blank');
-            showToast("Opening WhatsApp with formatted Daily MIS Summary!", "success");
+            try {
+                await setDoc(doc(db, "zone_supervisors", loginId), {
+                    loginId,
+                    empId,
+                    stateName,
+                    zoneName,
+                    supervisorName,
+                    supervisorMobile,
+                    password,
+                    createdAt: new Date().toLocaleDateString('en-GB')
+                });
+                e.target.reset();
+                document.getElementById('addSupStateName').value = stateName;
+                showToast(`Supervisor (${stateName} -> ${zoneName} • ${empId}) created!`, "success");
+            } catch (err) {
+                showToast("Failed to create Zone ID: " + err.message, "error");
+            }
         };
 
+        window.deleteZoneSupervisor = (supId) => {
+            openConfirmModal("Delete Zone Supervisor ID", `Remove Zone Login ID ${supId}?`, async () => {
+                await deleteDoc(doc(db, "zone_supervisors", supId));
+                showToast(`Zone Supervisor ${supId} deleted`, "info");
+            });
+        };
+
+        window.openEditZoneSupervisorModal = (supId) => {
+            const sup = cloudZoneSupervisors.find(s => String(s.id || s.loginId) === String(supId));
+            if (!sup) return;
+            document.getElementById('editSupOriginalDocId').value = sup.id || sup.loginId;
+            const editStEl = document.getElementById('editSupStateName');
+            editStEl.value = resolveStateName(sup.stateName, sup.zoneName);
+            editStEl.readOnly = isStateHeadMode();
+            document.getElementById('editSupEmpId').value = sup.empId || '';
+            document.getElementById('editSupLoginId').value = sup.loginId || sup.id;
+            document.getElementById('editSupZoneName').value = sup.zoneName || '';
+            document.getElementById('editSupFullName').value = sup.supervisorName || '';
+            document.getElementById('editSupMobile').value = sup.supervisorMobile || '';
+            document.getElementById('editSupPassword').value = sup.password || '';
+            document.getElementById('modalEditZoneSupervisor').classList.remove('hidden');
+        };
+
+        window.closeEditZoneSupervisorModal = () => {
+            document.getElementById('modalEditZoneSupervisor').classList.add('hidden');
+        };
+
+        window.handleSaveEditedZoneSupervisor = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn && !isStateHeadMode()) return;
+            const origDocId = document.getElementById('editSupOriginalDocId').value;
+            const stateName = isStateHeadMode()
+                ? currentStateHead.stateName
+                : (document.getElementById('editSupStateName').value.trim() || DEFAULT_STATE_NAME);
+            const empId = document.getElementById('editSupEmpId').value.trim().toUpperCase();
+            const newLoginId = document.getElementById('editSupLoginId').value.trim().toUpperCase();
+            const zoneName = document.getElementById('editSupZoneName').value.trim();
+            const supervisorName = document.getElementById('editSupFullName').value.trim();
+            const supervisorMobile = document.getElementById('editSupMobile').value.replace(/\D/g, '');
+            const password = document.getElementById('editSupPassword').value.trim();
+
+            if (supervisorMobile.length < 10) return showToast("Enter a valid 10-digit Supervisor WhatsApp Mobile Number!", "error");
+            if (newLoginId !== origDocId && cloudZoneSupervisors.some(s => String(s.id || s.loginId).toUpperCase() === newLoginId)) {
+                return showToast(`Zone Login ID ${newLoginId} already exists!`, "error");
+            }
+
+            try {
+                if (newLoginId !== origDocId) {
+                    await setDoc(doc(db, "zone_supervisors", newLoginId), {
+                        loginId: newLoginId,
+                        empId,
+                        stateName,
+                        zoneName,
+                        supervisorName,
+                        supervisorMobile,
+                        password,
+                        updatedAt: new Date().toLocaleDateString('en-GB')
+                    });
+                    await deleteDoc(doc(db, "zone_supervisors", origDocId));
+                } else {
+                    await updateDoc(doc(db, "zone_supervisors", origDocId), {
+                        loginId: newLoginId,
+                        empId,
+                        stateName,
+                        zoneName,
+                        supervisorName,
+                        supervisorMobile,
+                        password,
+                        updatedAt: new Date().toLocaleDateString('en-GB')
+                    });
+                }
+                closeEditZoneSupervisorModal();
+                showToast(`Zone Supervisor (${stateName} -> ${zoneName}) updated!`, "success");
+            } catch (err) {
+                showToast("Failed to update Zone ID: " + err.message, "error");
+            }
+        };
+
+        function renderZoneSupervisorsTable() {
+            const tbody = document.getElementById('zoneSupervisorsTableBody');
+            const stateFilterEl = document.getElementById('filterSupervisorByStateSelect');
+            const countBadgeEl = document.getElementById('supTableCountBadge');
+            if (!tbody) return;
+
+            const states = getAllDistinctStates();
+            let currentStateFilter = isStateHeadMode()
+                ? currentStateHead.stateName.trim().toLowerCase()
+                : (stateFilterEl ? stateFilterEl.value : 'ALL');
+
+            if (stateFilterEl && !isStateHeadMode()) {
+                stateFilterEl.innerHTML = `<option value="ALL">All States (${states.length})</option>` +
+                    states.map(st => `<option value="${st.toLowerCase()}" ${currentStateFilter === st.toLowerCase() ? 'selected' : ''}>${st}</option>`).join('');
+                currentStateFilter = stateFilterEl.value;
+            }
+
+            const filteredSups = cloudZoneSupervisors
+                .filter(s => currentStateFilter === 'ALL' || resolveStateName(s.stateName, s.zoneName).toLowerCase() === currentStateFilter)
+                .sort((a, b) => resolveStateName(a.stateName, a.zoneName).localeCompare(resolveStateName(b.stateName, b.zoneName)) || String(a.zoneName || '').localeCompare(String(b.zoneName || '')));
+
+            if (countBadgeEl) countBadgeEl.innerText = `${filteredSups.length} Supervisor${filteredSups.length === 1 ? '' : 's'}`;
+
+            if (filteredSups.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-400">No Zone Supervisor IDs found for selected State.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filteredSups.map(s => {
+                const sid = s.id || s.loginId;
+                const stName = resolveStateName(s.stateName, s.zoneName);
+                const zoneBcCount = cloudMembers.filter(m => String(m.zone || '').trim().toLowerCase() === String(s.zoneName || '').trim().toLowerCase()).length;
+                const supWaPhone = formatWhatsappPhone(s.supervisorMobile);
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-[10px]"><i class="fa-solid fa-flag mr-1"></i>${stName}</span></td>
+                    <td class="p-2.5 font-extrabold text-blue-800"><i class="fa-solid fa-map-pin text-blue-500 mr-1"></i>${s.zoneName}</td>
+                    <td class="p-2.5 font-semibold text-slate-800">${s.supervisorName}</td>
+                    <td class="p-2.5 font-mono font-bold text-amber-800">${s.empId || '-'}</td>
+                    <td class="p-2.5 font-mono font-bold text-emerald-800">
+                        ${s.supervisorMobile ? `<a href="https://wa.me/${supWaPhone}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100"><i class="fa-brands fa-whatsapp text-emerald-600"></i>${s.supervisorMobile}</a>` : '<span class="text-rose-500 text-[10px]">Not Set</span>'}
+                    </td>
+                    <td class="p-2.5 font-mono font-bold text-slate-900">${sid}</td>
+                    <td class="p-2.5 font-mono bg-amber-50/60 font-semibold">${s.password}</td>
+                    <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 font-mono font-bold text-[11px]">${zoneBcCount} BCs</span></td>
+                    <td class="p-2.5 text-center whitespace-nowrap">
+                        <button onclick="openEditZoneSupervisorModal('${sid}')" class="text-blue-700 bg-blue-100 hover:bg-blue-200 px-2.5 py-1 rounded-lg text-[11px] font-bold mr-1">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                        </button>
+                        <button onclick="deleteZoneSupervisor('${sid}')" class="text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg"><i class="fa-solid fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ==========================================================
+        // ZONE SUPERVISOR: REQUESTS INBOX HANDLERS
+        // ==========================================================
+        window.setRequestFilter = (filterType) => {
+            adminReqFilter = filterType;
+            const btns = {
+                'ALL': 'btnFilterReqAll',
+                'PENDING': 'btnFilterReqPending',
+                'LEAVE': 'btnFilterReqLeave',
+                'ATTENDANCE': 'btnFilterReqAtt'
+            };
+            Object.entries(btns).forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = key === filterType
+                    ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white"
+                    : "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700";
+            });
+            renderAdminRequests();
+        };
+
+        window.handleAdminRequestDecision = async (reqId, decision) => {
+            const req = cloudRequests.find(r => r.id === reqId);
+            if (!req) return;
+
+            try {
+                await updateDoc(doc(db, "portal_requests", reqId), {
+                    status: decision,
+                    reviewedBy: isSupervisorMode() ? `${currentZoneSupervisor.supervisorName} (${currentZoneSupervisor.zoneName})` : 'Master Admin',
+                    reviewedAt: new Date().toLocaleString('en-IN')
+                });
+
+                if (decision === 'Approved') {
+                    if (req.type === 'CHECK_IN' || req.type === 'CHECK_OUT') {
+                        await updateDoc(doc(db, "bc_members", req.bcCode), { bypassTime: true });
+                    }
+                    showToast(`Approved! Opening WhatsApp to notify ${req.bcName}...`, "success");
+                    window.open(buildBcApprovalWhatsappUrl(req), '_blank');
+                } else {
+                    showToast(`Request marked as ${decision}`, "info");
+                }
+            } catch (err) {
+                showToast("Error updating request: " + err.message, "error");
+            }
+        };
+
+        window.deleteRequestRecord = async (reqId) => {
+            openConfirmModal("Delete Request Log", "Remove this request record from Cloud?", async () => {
+                await deleteDoc(doc(db, "portal_requests", reqId));
+                showToast("Request record deleted", "info");
+            });
+        };
+
+        function renderAdminRequests() {
+            const container = document.getElementById('adminRequestsContainer');
+            if (!container) return;
+
+            const scopedReqs = getScopedRequests();
+            let filtered = scopedReqs;
+            if (adminReqFilter === 'PENDING') filtered = scopedReqs.filter(r => r.status === 'Pending');
+            else if (adminReqFilter === 'LEAVE') filtered = scopedReqs.filter(r => r.type === 'LEAVE');
+            else if (adminReqFilter === 'ATTENDANCE') filtered = scopedReqs.filter(r => r.type === 'CHECK_IN' || r.type === 'CHECK_OUT');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs">No requests matching current filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(r => {
+                let typeBadge = '';
+                let bodyHtml = '';
+                let approveBtnLabel = 'Approve & Notify BC';
+                const stName = resolveStateName(r.state, r.zone);
+
+                if (r.type === 'LEAVE') {
+                    typeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-calendar-minus mr-1"></i>LEAVE REQUEST</span>`;
+                    bodyHtml = `
+                        <div class="mt-2 p-2.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1 text-xs">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px]">${r.leaveCategory}</span>
+                                <span class="font-mono font-bold text-slate-800"><i class="fa-regular fa-calendar mr-1 text-amber-600"></i>${r.fromDate} &rarr; ${r.toDate}</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 font-mono font-bold text-[10px]">${r.totalDays} Day${r.totalDays > 1 ? 's' : ''}</span>
+                            </div>
+                            <p class="text-slate-700 text-[11px] pt-1"><strong>Reason:</strong> ${r.reasonText}</p>
+                        </div>
+                    `;
+                } else if (r.type === 'CHECK_IN') {
+                    typeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-blue-100 text-blue-900 border border-blue-300"><i class="fa-solid fa-fingerprint mr-1"></i>REQUEST FOR CHECK-IN</span>`;
+                    bodyHtml = `
+                        <div class="mt-2 p-2.5 bg-blue-50/60 rounded-xl border border-blue-200 text-[11px] text-blue-900">
+                            BC requested permission for <strong>Late Check-In</strong> on <strong class="font-mono">${r.date}</strong> at <strong class="font-mono">${r.requestTime}</strong>. Approving unlocks Check-In once and opens WhatsApp to notify the BC.
+                        </div>
+                    `;
+                } else {
+                    typeBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-purple-100 text-purple-900 border border-purple-300"><i class="fa-solid fa-clock mr-1"></i>REQUEST FOR CHECK-OUT</span>`;
+                    bodyHtml = `
+                        <div class="mt-2 p-2.5 bg-purple-50/60 rounded-xl border border-purple-200 text-[11px] text-purple-900">
+                            BC requested permission for <strong>Late Check-Out</strong> on <strong class="font-mono">${r.date}</strong> at <strong class="font-mono">${r.requestTime}</strong>. Approving unlocks Check-Out once and opens WhatsApp to notify the BC.
+                        </div>
+                    `;
+                }
+
+                let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Pending</span>`;
+                if (r.status === 'Approved') statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300"><i class="fa-solid fa-check mr-1"></i>Approved</span>`;
+                if (r.status === 'Rejected') statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300"><i class="fa-solid fa-xmark mr-1"></i>Rejected</span>`;
+
+                const actionButtons = r.status === 'Pending' ? `
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-end gap-2">
+                        <button onclick="handleAdminRequestDecision('${r.id}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all">
+                            <i class="fa-solid fa-xmark mr-1"></i>Reject
+                        </button>
+                        <button onclick="handleAdminRequestDecision('${r.id}', 'Approved')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>${approveBtnLabel}</span>
+                        </button>
+                    </div>
+                ` : `
+                    <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                        <span>Reviewed: ${r.reviewedAt || 'Done'}</span>
+                        <div class="flex items-center gap-2">
+                            ${r.status === 'Approved' ? `<button onclick="openBcApprovalWhatsapp('${r.id}')" class="text-emerald-700 hover:underline font-bold"><i class="fa-brands fa-whatsapp mr-1"></i>Send WhatsApp Again</button>` : ''}
+                            <button onclick="deleteRequestRecord('${r.id}')" class="text-rose-500 hover:underline font-semibold"><i class="fa-solid fa-trash-can mr-1"></i>Delete</button>
+                        </div>
+                    </div>
+                `;
+
+                return `
+                <div class="p-3.5 rounded-2xl border ${r.status === 'Pending' ? 'border-amber-300 bg-amber-50/15 shadow-sm' : 'border-slate-200 bg-white'}">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${typeBadge}
+                                <span class="font-bold text-slate-900 text-xs sm:text-sm">${r.bcName}</span>
+                                <span class="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">${r.bcCode}</span>
+                                <span class="text-[10px] font-bold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">${stName}</span>
+                                <span class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${r.zone || 'N/A'}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                <i class="fa-solid fa-building text-slate-400 mr-1"></i>${r.branch} &bull; 
+                                <i class="fa-solid fa-phone text-slate-400 mx-1"></i><span class="font-mono">${r.mobile}</span> &bull; 
+                                <span class="font-mono">${r.date} ${r.requestTime || ''}</span>
+                            </p>
+                        </div>
+                        <div>${statusBadge}</div>
+                    </div>
+                    ${bodyHtml}
+                    ${actionButtons}
+                </div>`;
+            }).join('');
+        }
+
+        // ==========================================================
+        // ZONE SUPERVISOR: CREATE BC ID HANDLER
+        // ==========================================================
+        window.handleAddMember = async (e) => {
+            e.preventDefault();
+            const fullBcCode = document.getElementById('addBcCodeSuffix').value.trim().toUpperCase();
+            if (!fullBcCode) return showToast("Please enter a valid BC Code!", "error");
+            if (cloudMembers.some(m => m.code === fullBcCode)) return showToast(`BC Code ${fullBcCode} already exists!`, "error");
+
+            const stateValue = isSupervisorMode()
+                ? currentZoneSupervisor.stateName
+                : (document.getElementById('addBcState').value.trim() || DEFAULT_STATE_NAME);
+            const zoneValue = isSupervisorMode()
+                ? currentZoneSupervisor.zoneName
+                : document.getElementById('addBcZone').value.trim();
+
+            const newMember = {
+                code: fullBcCode,
+                name: document.getElementById('addBcName').value.trim(),
+                state: stateValue,
+                zone: zoneValue,
+                branch: document.getElementById('addBcBranch').value.trim(),
+                location: document.getElementById('addBcLocation').value.trim(),
+                mobile: document.getElementById('addBcMobile').value.trim(),
+                password: document.getElementById('addBcPassword').value.trim(),
+                bypassTime: false,
+                createdAt: new Date().toLocaleDateString('en-GB')
+            };
+
+            try {
+                await setDoc(doc(db, "bc_members", fullBcCode), newMember);
+                e.target.reset();
+                if (isSupervisorMode()) {
+                    document.getElementById('addBcState').value = currentZoneSupervisor.stateName;
+                    document.getElementById('addBcZone').value = currentZoneSupervisor.zoneName;
+                }
+                showToast(`BC ${newMember.name} (${fullBcCode}) created under ${stateValue} -> ${zoneValue}!`, "success");
+                switchAdminTab('tabDirectory');
+            } catch (err) {
+                showToast("Failed to save BC: " + err.message, "error");
+            }
+        };
+
+        // ==========================================================
+        // NOTICE BROADCAST HANDLERS
+        // ==========================================================
+        window.handleBroadcastNotice = async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('inputBroadcastNotice').value.trim();
+            try {
+                await setDoc(doc(db, "portal_config", "live_notice"), {
+                    message: msg,
+                    time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                });
+                e.target.reset();
+                showToast("Notice published live to BCs!", "success");
+            } catch (err) {
+                showToast("Failed to send notice: " + err.message, "error");
+            }
+        };
+
+        window.handleBroadcastStateNotice = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const msg = document.getElementById('inputBroadcastStateNotice').value.trim();
+            try {
+                await setDoc(doc(db, "portal_config", "state_notice"), {
+                    message: msg,
+                    time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                });
+                e.target.reset();
+                showToast("State Head Notice published live!", "success");
+            } catch (err) {
+                showToast("Failed to publish State Notice: " + err.message, "error");
+            }
+        };
+
+        window.handleBroadcastSupervisorNotice = async (e) => {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const msg = document.getElementById('inputBroadcastSupervisorNotice').value.trim();
+            try {
+                await setDoc(doc(db, "portal_config", "supervisor_notice"), {
+                    message: msg,
+                    time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                });
+                e.target.reset();
+                showToast("Zone Supervisor Notice published live!", "success");
+            } catch (err) {
+                showToast("Failed to publish Supervisor Notice: " + err.message, "error");
+            }
+        };
+
+        window.handleBroadcastStateToSupervisorNotice = async (e) => {
+            e.preventDefault();
+            if (!isStateHeadMode() || !currentStateHead?.stateName) return;
+            const msg = document.getElementById('inputStateToSupervisorNotice').value.trim();
+            const stateName = currentStateHead.stateName.trim();
+            const stateKey = stateName.toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+            const timeStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+            try {
+                await setDoc(doc(db, "state_supervisor_notices", stateKey), {
+                    stateName,
+                    stateLower: stateName.toLowerCase(),
+                    message: msg,
+                    senderName: currentStateHead.headName || 'State Head',
+                    time: timeStr
+                });
+                e.target.reset();
+                showToast(`Notice published to all ${stateName} Zone Supervisors!`, "success");
+            } catch (err) {
+                showToast("Failed to publish Supervisor Notice: " + err.message, "error");
+            }
+        };
+
+        // ==========================================================
+        // STATE-WISE & ZONE-WISE DAILY TARGET ASSIGNMENT
+        // ==========================================================
+        function configureTargetScopeControls() {
+            const levelSelect = document.getElementById('selectTargetLevel');
+            const scopeWrapper = document.getElementById('targetScopeValueWrapper');
+            const scopeBadge = document.getElementById('targetScopeBadge');
+            if (!levelSelect) return;
+
+            if (isSupervisorMode()) {
+                levelSelect.innerHTML = `<option value="ZONE">${currentZoneSupervisor.zoneName} Zone Only</option>`;
+                if (scopeWrapper) scopeWrapper.classList.add('hidden');
+                if (scopeBadge) scopeBadge.innerText = `Zone Target: ${currentZoneSupervisor.zoneName}`;
+            } else if (isStateHeadMode()) {
+                levelSelect.innerHTML = `
+                    <option value="STATE">Entire ${currentStateHead.stateName} State</option>
+                    <option value="ZONE">Specific Zone in ${currentStateHead.stateName}</option>
+                `;
+                if (scopeBadge) scopeBadge.innerText = `State Scope: ${currentStateHead.stateName}`;
+            } else {
+                levelSelect.innerHTML = `
+                    <option value="GLOBAL">All Territory (Default Global)</option>
+                    <option value="STATE">Specific State</option>
+                    <option value="ZONE">Specific Zone</option>
+                `;
+                if (scopeBadge) scopeBadge.innerText = `Master Territory Scope`;
+            }
+            handleTargetScopeLevelChange();
+        }
+
+        window.handleTargetScopeLevelChange = () => {
+            const level = document.getElementById('selectTargetLevel')?.value || 'GLOBAL';
+            const wrapper = document.getElementById('targetScopeValueWrapper');
+            const entitySelect = document.getElementById('selectTargetScopeEntity');
+            const labelEl = document.getElementById('labelTargetScopeEntity');
+            if (!wrapper || !entitySelect) return;
+
+            if (isSupervisorMode() || level === 'GLOBAL' || (isStateHeadMode() && level === 'STATE')) {
+                wrapper.classList.add('hidden');
+            } else if (level === 'STATE') {
+                wrapper.classList.remove('hidden');
+                if (labelEl) labelEl.innerText = "Select Target State";
+                const states = getAllDistinctStates();
+                entitySelect.innerHTML = states.map(st => `<option value="${st}">${st}</option>`).join('');
+            } else if (level === 'ZONE') {
+                wrapper.classList.remove('hidden');
+                if (labelEl) labelEl.innerText = "Select Target Zone";
+                const zones = isStateHeadMode()
+                    ? getAllDistinctZones(new Set([currentStateHead.stateName.trim().toLowerCase()]))
+                    : getAllDistinctZones();
+                entitySelect.innerHTML = zones.map(z => `<option value="${z.zoneName}">${z.zoneName} (${z.stateName})</option>`).join('');
+            }
+            loadExistingTargetForSelectedScope();
+        };
+
+        window.loadExistingTargetForSelectedScope = () => {
+            const level = document.getElementById('selectTargetLevel')?.value || 'GLOBAL';
+            let targetObj = cloudTargets;
+
+            if (isSupervisorMode()) {
+                const zKey = `zone_${currentZoneSupervisor.zoneName.trim().toLowerCase()}`;
+                if (cloudScopedTargets[zKey]) targetObj = cloudScopedTargets[zKey];
+            } else if (isStateHeadMode() && level === 'STATE') {
+                const sKey = `state_${currentStateHead.stateName.trim().toLowerCase()}`;
+                if (cloudScopedTargets[sKey]) targetObj = cloudScopedTargets[sKey];
+            } else if (level === 'STATE') {
+                const st = document.getElementById('selectTargetScopeEntity')?.value || '';
+                const sKey = `state_${st.trim().toLowerCase()}`;
+                if (cloudScopedTargets[sKey]) targetObj = cloudScopedTargets[sKey];
+            } else if (level === 'ZONE') {
+                const zn = document.getElementById('selectTargetScopeEntity')?.value || '';
+                const zKey = `zone_${zn.trim().toLowerCase()}`;
+                if (cloudScopedTargets[zKey]) targetObj = cloudScopedTargets[zKey];
+            }
+
+            document.getElementById('inputTargetPmjdy').value = targetObj.pmjdy ?? 5;
+            document.getElementById('inputTargetPmjjby').value = targetObj.pmjjby ?? 5;
+            document.getElementById('inputTargetPmsby').value = targetObj.pmsby ?? 10;
+            document.getElementById('inputTargetApy').value = targetObj.apy ?? 3;
+            document.getElementById('inputTargetNote').value = targetObj.note || '';
+        };
+
+        window.handleSaveTarget = async (e) => {
+            e.preventDefault();
+            const level = document.getElementById('selectTargetLevel')?.value || 'GLOBAL';
+            const payload = {
+                pmjdy: Number(document.getElementById('inputTargetPmjdy').value) || 0,
+                pmjjby: Number(document.getElementById('inputTargetPmjjby').value) || 0,
+                pmsby: Number(document.getElementById('inputTargetPmsby').value) || 0,
+                apy: Number(document.getElementById('inputTargetApy').value) || 0,
+                note: document.getElementById('inputTargetNote').value.trim(),
+                updatedAt: new Date().toLocaleString('en-IN')
+            };
+
+            try {
+                if (isSupervisorMode()) {
+                    const zoneName = currentZoneSupervisor.zoneName.trim();
+                    const docId = `zone_${zoneName.toLowerCase()}`;
+                    await setDoc(doc(db, "scoped_targets", docId), {
+                        ...payload,
+                        level: 'ZONE',
+                        scopeName: zoneName,
+                        stateName: currentZoneSupervisor.stateName
+                    });
+                    showToast(`Targets updated for ${zoneName} Zone BCs!`, "success");
+                } else if (isStateHeadMode() && level === 'STATE') {
+                    const stateName = currentStateHead.stateName.trim();
+                    const docId = `state_${stateName.toLowerCase()}`;
+                    await setDoc(doc(db, "scoped_targets", docId), {
+                        ...payload,
+                        level: 'STATE',
+                        scopeName: stateName
+                    });
+                    showToast(`Targets updated for ${stateName} State!`, "success");
+                } else if (level === 'STATE') {
+                    const stateName = document.getElementById('selectTargetScopeEntity')?.value.trim();
+                    if (!stateName) return showToast("Select a State first!", "error");
+                    const docId = `state_${stateName.toLowerCase()}`;
+                    await setDoc(doc(db, "scoped_targets", docId), {
+                        ...payload,
+                        level: 'STATE',
+                        scopeName: stateName
+                    });
+                    showToast(`Targets updated for ${stateName} State!`, "success");
+                } else if (level === 'ZONE') {
+                    const zoneName = document.getElementById('selectTargetScopeEntity')?.value.trim();
+                    if (!zoneName) return showToast("Select a Zone first!", "error");
+                    const docId = `zone_${zoneName.toLowerCase()}`;
+                    await setDoc(doc(db, "scoped_targets", docId), {
+                        ...payload,
+                        level: 'ZONE',
+                        scopeName: zoneName
+                    });
+                    showToast(`Targets updated for ${zoneName} Zone!`, "success");
+                } else {
+                    await setDoc(doc(db, "portal_config", "daily_targets"), payload);
+                    showToast("Global Default Targets updated across all BC devices!", "success");
+                }
+                renderActiveScopedTargetsList();
+            } catch (err) {
+                showToast("Error saving targets: " + err.message, "error");
+            }
+        };
+
+        window.deleteScopedTarget = async (docId) => {
+            await deleteDoc(doc(db, "scoped_targets", docId));
+            showToast("Custom target removed; reverted to parent/global target.", "info");
+        };
+
+        function renderActiveScopedTargetsList() {
+            const container = document.getElementById('activeScopedTargetsList');
+            if (!container) return;
+
+            const entries = Object.entries(cloudScopedTargets).filter(([, val]) => {
+                if (isSupervisorMode()) {
+                    return val.level === 'ZONE' && String(val.scopeName || '').toLowerCase() === currentZoneSupervisor.zoneName.toLowerCase();
+                }
+                if (isStateHeadMode()) {
+                    const stLower = currentStateHead.stateName.toLowerCase();
+                    if (val.level === 'STATE') return String(val.scopeName || '').toLowerCase() === stLower;
+                    if (val.level === 'ZONE') {
+                        const zObj = getAllDistinctZones().find(z => z.zoneName.toLowerCase() === String(val.scopeName || '').toLowerCase());
+                        return zObj && zObj.stateName.toLowerCase() === stLower;
+                    }
+                    return false;
+                }
+                return true;
+            });
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-slate-400 italic col-span-full">No custom State/Zone targets set yet. Using Global Default (${cloudTargets.pmjdy}/${cloudTargets.pmjjby}/${cloudTargets.pmsby}/${cloudTargets.apy}).</p>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(([docId, t]) => `
+                <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 text-[9px] font-bold uppercase">${t.level}</span>
+                        <strong class="text-slate-900 ml-1">${t.scopeName}</strong>
+                        <p class="text-[10px] font-mono text-slate-600 mt-1">PMJDY: <b>${t.pmjdy}</b> | PMJJBY: <b>${t.pmjjby}</b> | PMSBY: <b>${t.pmsby}</b> | APY: <b>${t.apy}</b></p>
+                    </div>
+                    <button type="button" onclick="deleteScopedTarget('${docId}')" class="text-rose-600 hover:bg-rose-100 p-1.5 rounded-lg" title="Reset to Default">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================================
+        // BYPASS, MEMBER EDIT/DELETE & CONFIRMATION MODAL
+        // ==========================================================
         window.toggleMemberBypass = async (bcCode, enable) => {
             if (!isSupervisorMode()) return;
             await updateDoc(doc(db, "bc_members", bcCode), { bypassTime: enable });
@@ -4302,7 +5017,7 @@
             document.getElementById('editBcName').value = member.name;
             const editStateEl = document.getElementById('editBcState');
             editStateEl.value = resolveStateName(member.state, member.zone);
-            editStateEl.readOnly = isSupervisorMode();
+            editStateEl.readOnly = isSupervisorMode() || isStateHeadMode();
             const editZoneEl = document.getElementById('editBcZone');
             editZoneEl.value = member.zone || '';
             editZoneEl.readOnly = isSupervisorMode();
@@ -4310,7 +5025,9 @@
             document.getElementById('editBcLocation').value = member.location || '';
             document.getElementById('editBcMobile').value = member.mobile;
             document.getElementById('editBcPassword').value = member.password;
-            document.getElementById('editBcBypass').checked = !!member.bypassTime;
+            const bypassCheckbox = document.getElementById('editBcBypass');
+            bypassCheckbox.checked = !!member.bypassTime;
+            bypassCheckbox.disabled = !isSupervisorMode();
             document.getElementById('modalEditMember').classList.remove('hidden');
         };
         window.closeEditMemberModal = () => document.getElementById('modalEditMember').classList.add('hidden');
@@ -4318,22 +5035,30 @@
         window.handleSaveEditedMember = async (e) => {
             e.preventDefault();
             const code = document.getElementById('editBcCode').value;
-            const stateVal = isSupervisorMode() ? currentZoneSupervisor.stateName : (document.getElementById('editBcState').value.trim() || DEFAULT_STATE_NAME);
+            const stateVal = isSupervisorMode()
+                ? currentZoneSupervisor.stateName
+                : (isStateHeadMode() ? currentStateHead.stateName : (document.getElementById('editBcState').value.trim() || DEFAULT_STATE_NAME));
             const zoneVal = isSupervisorMode() ? currentZoneSupervisor.zoneName : document.getElementById('editBcZone').value.trim();
-            await updateDoc(doc(db, "bc_members", code), {
+            const updatePayload = {
                 name: document.getElementById('editBcName').value.trim(),
                 state: stateVal,
                 zone: zoneVal,
                 branch: document.getElementById('editBcBranch').value.trim(),
                 location: document.getElementById('editBcLocation').value.trim(),
                 mobile: document.getElementById('editBcMobile').value.trim(),
-                password: document.getElementById('editBcPassword').value.trim(),
-                bypassTime: document.getElementById('editBcBypass').checked
-            });
+                password: document.getElementById('editBcPassword').value.trim()
+            };
+            if (isSupervisorMode()) {
+                updatePayload.bypassTime = document.getElementById('editBcBypass').checked;
+            }
+            await updateDoc(doc(db, "bc_members", code), updatePayload);
             closeEditMemberModal();
             showToast(`BC ${code} updated in Cloud!`, "success");
         };
 
+        // ==========================================================
+        // DASHBOARD RENDERING, PULSE SCORECARD & HIERARCHY SLOTS
+        // ==========================================================
         function renderAdminDashboard() {
             const today = getTodayDateString();
             if (!isSupervisorMode()) ensureHierarchyCheckboxesSynced();
@@ -4345,7 +5070,7 @@
             document.getElementById('statTotalMembers').innerText = scopedMembers.length;
             const todayRecords = scopedAttendance.filter(r => r.date === today);
             document.getElementById('statCheckedIn').innerText = todayRecords.length;
-            document.getElementById('statCheckedOut').innerText = todayRecords.filter(r => r.status === 'Completed').length;
+            document.getElementById('statCheckedOut').innerText = todayRecords.filter(r => r.status === 'Completed' || Boolean(r.checkOutTime)).length;
 
             const pendingReqs = scopedRequests.filter(r => r.status === 'Pending').length;
             const badge = document.getElementById('badgePendingRequests');
@@ -4355,104 +5080,100 @@
                 else badge.classList.add('hidden');
             }
 
-            const statFourthValue = document.getElementById('statFourthValue');
-            if (statFourthValue) {
+            const statFourthVal = document.getElementById('statFourthValue');
+            if (statFourthVal) {
                 if (isSupervisorMode()) {
-                    statFourthValue.innerText = pendingReqs;
+                    statFourthVal.innerText = pendingReqs;
                 } else if (isStateHeadMode()) {
-                    const stLower = currentStateHead.stateName.trim().toLowerCase();
-                    statFourthValue.innerText = getAllDistinctZones(new Set([stLower])).length;
+                    const stZones = getAllDistinctZones(new Set([currentStateHead.stateName.trim().toLowerCase()]));
+                    statFourthVal.innerText = stZones.length;
                 } else {
-                    statFourthValue.innerText = getAllDistinctZones().length;
+                    statFourthVal.innerText = getAllDistinctZones().length;
                 }
             }
 
-            if ((isAdminLoggedIn && !isSupervisorMode()) || isStateHeadMode()) {
+            if (isStateHeadMode() || isSupervisorMode()) {
+                renderPulseScorecard(scopedMembers, todayRecords, today);
+            }
+
+            if ((isAdminLoggedIn || isStateHeadMode()) && !isSupervisorMode()) {
                 renderMasterAdminHierarchySlots();
             }
 
-            if (isStateHeadMode() || isSupervisorMode()) {
-                const totalScopedBcs = scopedMembers.length;
-                const checkedInScopedBcs = todayRecords.length;
-                const completedScopedBcs = todayRecords.filter(r => r.status === 'Completed' || Boolean(r.checkOutTime)).length;
-                const pendingOutScopedBcs = Math.max(0, checkedInScopedBcs - completedScopedBcs);
-                const attPct = totalScopedBcs > 0 ? Math.round((checkedInScopedBcs / totalScopedBcs) * 100) : 0;
-
-                const scopedMemberCodes = new Set(scopedMembers.map(m => m.code));
-                const onLeaveBcCodesToday = new Set();
-                scopedRequests.forEach(r => {
-                    if (r.type === 'LEAVE' && r.status !== 'Rejected' && r.fromDate && r.toDate) {
-                        if (today >= r.fromDate && today <= r.toDate && scopedMemberCodes.has(r.bcCode)) {
-                            onLeaveBcCodesToday.add(r.bcCode);
-                        }
-                    }
-                });
-                const leaveTodayCount = onLeaveBcCodesToday.size;
-
-                let cPmjdy = 0, cPmjjby = 0, cPmsby = 0, cApy = 0;
-                let ePmjdy = 0, ePmjjby = 0, ePmsby = 0, eApy = 0;
-                let aPmjdy = 0, aPmjjby = 0, aPmsby = 0, aApy = 0;
-
-                todayRecords.forEach(r => {
-                    cPmjdy += Number(r.commitPmjdy) || 0;
-                    cPmjjby += Number(r.commitPmjjby) || 0;
-                    cPmsby += Number(r.commitPmsby) || 0;
-                    cApy += Number(r.commitApy) || 0;
-
-                    ePmjdy += Number(r.pmjdyEnroll) || 0;
-                    ePmjjby += Number(r.pmjjbyEnroll) || 0;
-                    ePmsby += Number(r.pmsbyEnroll) || 0;
-                    eApy += Number(r.apyEnroll) || 0;
-
-                    aPmjdy += Number(r.pmjdyAuth) || 0;
-                    aPmjjby += Number(r.pmjjbyAuth) || 0;
-                    aPmsby += Number(r.pmsbyAuth) || 0;
-                    aApy += Number(r.apyAuth) || 0;
-                });
-
-                const totalCommit = cPmjdy + cPmjjby + cPmsby + cApy;
-                const totalEnr = ePmjdy + ePmjjby + ePmsby + eApy;
-                const totalAuth = aPmjdy + aPmjjby + aPmsby + aApy;
-
-                document.getElementById('statePulseAttendancePct').innerText = `${attPct}%`;
-
-                document.getElementById('statePulseCommitTotal').innerText = totalCommit;
-                document.getElementById('statePulseCommitPmjdy').innerText = cPmjdy;
-                document.getElementById('statePulseCommitPmjjby').innerText = cPmjjby;
-                document.getElementById('statePulseCommitPmsby').innerText = cPmsby;
-                document.getElementById('statePulseCommitApy').innerText = cApy;
-
-                document.getElementById('statePulseEnrolledTotal').innerText = totalEnr;
-                document.getElementById('statePulseEnrPmjdy').innerText = ePmjdy;
-                document.getElementById('statePulseEnrPmjjby').innerText = ePmjjby;
-                document.getElementById('statePulseEnrPmsby').innerText = ePmsby;
-                document.getElementById('statePulseEnrApy').innerText = eApy;
-
-                document.getElementById('statePulseAuthTotal').innerText = totalAuth;
-                document.getElementById('statePulseAuthPmjdy').innerText = aPmjdy;
-                document.getElementById('statePulseAuthPmjjby').innerText = aPmjjby;
-                document.getElementById('statePulseAuthPmsby').innerText = aPmsby;
-                document.getElementById('statePulseAuthApy').innerText = aApy;
-
-                document.getElementById('statePulseAbsentTotal').innerText = Math.max(0, totalScopedBcs - checkedInScopedBcs);
-                document.getElementById('statePulseTotalBc').innerText = totalScopedBcs;
-                document.getElementById('statePulsePresentBc').innerText = checkedInScopedBcs;
-                document.getElementById('statePulsePendingOutBc').innerText = pendingOutScopedBcs;
-                document.getElementById('statePulseDoneBc').innerText = completedScopedBcs;
-                const leavePulseEl = document.getElementById('statePulseLeaveBc');
-                if (leavePulseEl) leavePulseEl.innerText = leaveTodayCount;
-            }
             renderAdminDirectory();
             renderAdminRequests();
             if (isSupervisorMode()) renderAdminWhatsappLists();
             renderAdminCommitmentTable();
-            if (isAdminLoggedIn) {
-                renderStateHeadsTable();
-                renderZoneSupervisorsTable();
-            } else if (isStateHeadMode()) {
-                renderZoneSupervisorsTable();
-            }
+            if (isAdminLoggedIn) renderStateHeadsTable();
+            if (isAdminLoggedIn || isStateHeadMode()) renderZoneSupervisorsTable();
             filterAttendanceTable();
+        }
+
+        function renderPulseScorecard(scopedMembers, todayRecords, todayStr) {
+            let cPmjdy = 0, cPmjjby = 0, cPmsby = 0, cApy = 0;
+            let ePmjdy = 0, ePmjjby = 0, ePmsby = 0, eApy = 0;
+            let aPmjdy = 0, aPmjjby = 0, aPmsby = 0, aApy = 0;
+
+            todayRecords.forEach(r => {
+                cPmjdy += Number(r.commitPmjdy) || 0;
+                cPmjjby += Number(r.commitPmjjby) || 0;
+                cPmsby += Number(r.commitPmsby) || 0;
+                cApy += Number(r.commitApy) || 0;
+
+                ePmjdy += Number(r.pmjdyEnroll) || 0;
+                ePmjjby += Number(r.pmjjbyEnroll) || 0;
+                ePmsby += Number(r.pmsbyEnroll) || 0;
+                eApy += Number(r.apyEnroll) || 0;
+
+                aPmjdy += Number(r.pmjdyAuth) || 0;
+                aPmjjby += Number(r.pmjjbyAuth) || 0;
+                aPmsby += Number(r.pmsbyAuth) || 0;
+                aApy += Number(r.apyAuth) || 0;
+            });
+
+            const totalBc = scopedMembers.length;
+            const presentBc = todayRecords.length;
+            const doneBc = todayRecords.filter(r => r.status === 'Completed' || Boolean(r.checkOutTime)).length;
+            const pendingOutBc = Math.max(0, presentBc - doneBc);
+            const absentBc = Math.max(0, totalBc - presentBc);
+            const pct = totalBc > 0 ? Math.round((presentBc / totalBc) * 100) : 0;
+
+            const scopedCodes = new Set(scopedMembers.map(m => m.code));
+            const leaveBcSet = new Set();
+            cloudRequests.forEach(req => {
+                if (req.type === 'LEAVE' && req.status !== 'Rejected' && scopedCodes.has(req.bcCode)) {
+                    if (req.fromDate && req.toDate && req.fromDate <= todayStr && todayStr <= req.toDate) {
+                        leaveBcSet.add(req.bcCode);
+                    }
+                }
+            });
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            setTxt('statePulseAttendancePct', `${pct}%`);
+            setTxt('statePulseCommitTotal', cPmjdy + cPmjjby + cPmsby + cApy);
+            setTxt('statePulseCommitPmjdy', cPmjdy);
+            setTxt('statePulseCommitPmjjby', cPmjjby);
+            setTxt('statePulseCommitPmsby', cPmsby);
+            setTxt('statePulseCommitApy', cApy);
+
+            setTxt('statePulseEnrolledTotal', ePmjdy + ePmjjby + ePmsby + eApy);
+            setTxt('statePulseEnrPmjdy', ePmjdy);
+            setTxt('statePulseEnrPmjjby', ePmjjby);
+            setTxt('statePulseEnrPmsby', ePmsby);
+            setTxt('statePulseEnrApy', eApy);
+
+            setTxt('statePulseAuthTotal', aPmjdy + aPmjjby + aPmsby + aApy);
+            setTxt('statePulseAuthPmjdy', aPmjdy);
+            setTxt('statePulseAuthPmjjby', aPmjjby);
+            setTxt('statePulseAuthPmsby', aPmsby);
+            setTxt('statePulseAuthApy', aApy);
+
+            setTxt('statePulseAbsentTotal', absentBc);
+            setTxt('statePulseTotalBc', totalBc);
+            setTxt('statePulsePresentBc', presentBc);
+            setTxt('statePulsePendingOutBc', pendingOutBc);
+            setTxt('statePulseDoneBc', doneBc);
+            setTxt('statePulseLeaveBc', leaveBcSet.size);
         }
 
         window.setMasterHierarchyState = (stateLower) => {
@@ -4460,7 +5181,6 @@
             renderMasterAdminHierarchySlots();
         };
 
-        // Master Admin & State Head Front Dashboard: State-Wise -> Zone Supervisor -> BC Hierarchy View
         function renderMasterAdminHierarchySlots() {
             const sectionEl = document.getElementById('masterAdminZoneSlotsSection');
             const stateTabsEl = document.getElementById('masterStateTabsRow');
@@ -4479,13 +5199,11 @@
             if (stateCountBadge) stateCountBadge.innerText = `${states.length} State${states.length === 1 ? '' : 's'}`;
             if (zoneCountBadge) zoneCountBadge.innerText = `${allZones.length} Zone${allZones.length === 1 ? '' : 's'}`;
 
-            if (isStateHeadMode()) {
-                activeHierarchyStateLower = currentStateHead.stateName.trim().toLowerCase();
-            } else if (activeHierarchyStateLower !== 'ALL' && !states.some(s => s.toLowerCase() === activeHierarchyStateLower)) {
-                activeHierarchyStateLower = 'ALL';
-            }
-
             if (!isStateHeadMode()) {
+                if (activeHierarchyStateLower !== 'ALL' && !states.some(s => s.toLowerCase() === activeHierarchyStateLower)) {
+                    activeHierarchyStateLower = 'ALL';
+                }
+
                 const allPillClass = activeHierarchyStateLower === 'ALL'
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
                     : 'bg-indigo-50/70 hover:bg-indigo-100 text-indigo-950 border-indigo-200';
@@ -4506,14 +5224,14 @@
                     <button type="button" onclick="setMasterHierarchyState('${stLower}')" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${btnCls}">
                         <i class="fa-solid fa-flag text-[10px]"></i>
                         <span>${stName}</span>
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${stZoneCount}Z • ${stBcCount}BC</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${stZoneCount}Z &bull; ${stBcCount}BC</span>
                     </button>`;
                 });
                 stateTabsEl.innerHTML = tabsHtml;
             }
 
             const visibleZones = allZones.filter(zObj =>
-                activeHierarchyStateLower === 'ALL' || zObj.stateName.toLowerCase() === activeHierarchyStateLower
+                isStateHeadMode() || activeHierarchyStateLower === 'ALL' || zObj.stateName.toLowerCase() === activeHierarchyStateLower
             );
 
             if (visibleZones.length === 0) {
@@ -4537,14 +5255,18 @@
                 const checkedInCount = zoneTodayAtt.length;
                 const checkedOutCount = zoneTodayAtt.filter(r => r.status === 'Completed' || Boolean(r.checkOutTime)).length;
 
-                const zonePendingReqs = cloudRequests.filter(r =>
-                    r.status === 'Pending' &&
-                    (String(r.zone || '').trim().toLowerCase() === zLower || zoneMemberCodes.has(r.bcCode))
-                ).length;
+                const zoneLeaveSet = new Set();
+                cloudRequests.forEach(req => {
+                    if (req.type === 'LEAVE' && req.status !== 'Rejected' && zoneMemberCodes.has(req.bcCode)) {
+                        if (req.fromDate && req.toDate && req.fromDate <= today && today <= req.toDate) {
+                            zoneLeaveSet.add(req.bcCode);
+                        }
+                    }
+                });
 
                 const supObj = cloudZoneSupervisors.find(s => String(s.zoneName || '').trim().toLowerCase() === zLower);
                 const supLabel = supObj
-                    ? `Sup: ${supObj.supervisorName}${supObj.empId ? ` [${supObj.empId}]` : ''} (${supObj.supervisorMobile || 'No Mob'})`
+                    ? `Sup: ${supObj.supervisorName} (${supObj.supervisorMobile || 'No Mob'})`
                     : 'No Supervisor Assigned';
 
                 return `
@@ -4582,9 +5304,9 @@
                             <span class="block text-[9px] font-bold text-emerald-700 uppercase">Out</span>
                             <strong class="text-sm font-black text-emerald-700 font-mono">${checkedOutCount}</strong>
                         </div>
-                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl py-1.5 px-1">
-                            <span class="block text-[9px] font-bold text-amber-700 uppercase">Pending</span>
-                            <strong class="text-sm font-black text-amber-600 font-mono">${zonePendingReqs}</strong>
+                        <div class="bg-rose-50/70 border border-rose-200 rounded-xl py-1.5 px-1">
+                            <span class="block text-[9px] font-bold text-rose-700 uppercase">Leave</span>
+                            <strong class="text-sm font-black text-rose-600 font-mono">${zoneLeaveSet.size}</strong>
                         </div>
                     </div>
                 </div>`;
@@ -4729,6 +5451,9 @@
                     const stName = resolveStateName(m.state, m.zone);
                     const sup = getSupervisorForZone(m.zone);
                     const supSub = sup ? `<span class="block text-[9px] text-slate-500 font-normal">Sup: ${sup.supervisorName}</span>` : '';
+                    const bypassControlHtml = isSupervisorMode()
+                        ? `<input type="checkbox" onchange="toggleMemberBypass('${m.code}', this.checked)" ${m.bypassTime ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">`
+                        : `<span class="px-2 py-0.5 rounded text-[10px] font-bold ${m.bypassTime ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">${m.bypassTime ? 'Active' : 'Standard'}</span>`;
                     return `
                     <tr class="hover:bg-slate-50">
                         <td class="p-2.5 font-bold font-mono text-blue-700">${m.code}</td>
@@ -4745,16 +5470,11 @@
                                 </a>
                             </div>
                         </td>
-                        <td class="p-2.5 font-mono font-semibold bg-amber-50/50">${isStateHeadMode() ? '••••••' : m.password}</td>
-                        <td class="p-2.5 text-center">
-                            <input type="checkbox" ${!isSupervisorMode() ? 'disabled' : `onchange="toggleMemberBypass('${m.code}', this.checked)"`} ${m.bypassTime ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
-                        </td>
+                        <td class="p-2.5 font-mono font-semibold bg-amber-50/50">${m.password}</td>
+                        <td class="p-2.5 text-center">${bypassControlHtml}</td>
                         <td class="p-2.5 text-center whitespace-nowrap">
-                            ${isStateHeadMode()
-                                ? '<span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">View Only</span>'
-                                : `<button onclick="openEditMemberModal('${m.code}')" class="text-amber-700 bg-amber-100 px-2 py-1 rounded text-[11px] font-bold mr-1">Edit</button>
-                                   <button onclick="deleteMember('${m.code}')" class="text-rose-600 p-1"><i class="fa-solid fa-trash-can"></i></button>`
-                            }
+                            <button onclick="openEditMemberModal('${m.code}')" class="text-amber-700 bg-amber-100 px-2 py-1 rounded text-[11px] font-bold mr-1">Edit</button>
+                            <button onclick="deleteMember('${m.code}')" class="text-rose-600 p-1"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>`;
                 }).join('');
@@ -4845,12 +5565,9 @@
                     <td class="p-2.5 text-center bg-emerald-50/30">${r.apyEnroll||0} / ${r.apyAuth||0}</td>
                     <td class="p-2.5 text-center bg-slate-100 font-bold">${totalEnr} / ${totalAuth}</td>
                     <td class="p-2.5 text-center">
-                        ${isStateHeadMode()
-                            ? '<span class="text-[10px] text-slate-400 font-mono">Live</span>'
-                            : `<button onclick="deleteAttendanceRecord('${docId}', '${safeName}', '${r.date}')" class="text-rose-600 hover:bg-rose-50 p-1 rounded" title="Delete Entry">
-                                <i class="fa-solid fa-trash-can"></i>
-                               </button>`
-                        }
+                        <button onclick="deleteAttendanceRecord('${docId}', '${safeName}', '${r.date}')" class="text-rose-600 hover:bg-rose-50 p-1 rounded" title="Delete Entry">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
                     </td>
                 </tr>`;
             }).join('');
@@ -4910,6 +5627,9 @@
             renderAttendanceRows(filtered);
         };
 
+        // ==========================================================
+        // EXCEL & PDF EXPORTS
+        // ==========================================================
         function openPrintablePdfWindow(title, subtitle, headers, rowsHtml, summaryHtml) {
             const win = window.open('', '_blank', 'width=960,height=720');
             if (!win) return showToast("Please allow pop-ups in your browser to download PDF.", "error");
